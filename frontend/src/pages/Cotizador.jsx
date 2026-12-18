@@ -28,7 +28,7 @@ const INPUT = `bg-[#0F0F13] border border-white/10 rounded-lg text-white text-xs
 
 export default function Cotizador() {
   const [margen,    setMargen]    = useState(100)
-  const [tc,        setTc]        = useState(19.5)
+  const [tcRaw,     setTcRaw]     = useState('19.5')
   const [rows,      setRows]      = useState([newRow(1), newRow(2), newRow(3)])
   const [nextId,    setNextId]    = useState(4)
   const [descuento, setDescuento] = useState('')
@@ -36,11 +36,12 @@ export default function Cotizador() {
   const [impuesto,  setImpuesto]  = useState('')
   const [taxPct,    setTaxPct]    = useState('')
   const [tcAuto,    setTcAuto]    = useState(false)
+  const tc = parseFloat(tcRaw.replace(',', '.')) || 19.5
 
   useEffect(() => {
     fetch('https://open.er-api.com/v6/latest/USD')
       .then(r => r.json())
-      .then(d => { if (d?.rates?.MXN) { setTc(Number(d.rates.MXN.toFixed(4))); setTcAuto(true) } })
+      .then(d => { if (d?.rates?.MXN) { setTcRaw(d.rates.MXN.toFixed(4)); setTcAuto(true) } })
       .catch(() => {})
   }, [])
 
@@ -315,8 +316,8 @@ export default function Cotizador() {
             <span className="font-montserrat text-emerald-500/60 text-[9px] ml-1.5">● live</span>
           )}
         </div>
-        <input type="number" value={tc} min={1} step={0.01}
-          onChange={e => { setTc(Number(e.target.value)); setTcAuto(false) }}
+        <input type="text" inputMode="decimal" value={tcRaw}
+          onChange={e => { setTcRaw(e.target.value); setTcAuto(false) }}
           className="w-20 bg-[#0F0F13] border border-white/10 rounded-lg px-2 py-1.5
                      text-white text-sm font-montserrat text-center focus:outline-none focus:border-white/30" />
       </div>
