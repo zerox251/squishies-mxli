@@ -8,7 +8,7 @@ const fmt = n => isNaN(n) || !isFinite(n) ? '—' : '$' + Number(n).toLocaleStri
 function calcRow(r, margen, tc) {
   const piezas     = Number(r.piezas)   || 0
   const paquetes   = Number(r.paquetes) || 0
-  const precio     = Number(r.precio)   || 0
+  const precio     = parseFloat(String(r.precio).replace(',', '.')) || 0
   const precioMXN  = r.divisa === 'USD' ? precio * tc : precio
   const totalUnidades = piezas * paquetes
   const costoUnit     = piezas > 0 ? precioMXN / piezas : 0
@@ -370,7 +370,7 @@ export default function Cotizador() {
                     <div className="flex-[2]">
                       <p className="font-montserrat text-white/20 text-[9px] mb-0.5 text-center">Precio</p>
                       <div className="flex gap-1">
-                        <input type="number" value={r.precio} placeholder={r.divisa === 'USD' ? '5.00' : '177'}
+                        <input type="text" inputMode="decimal" value={r.precio} placeholder={r.divisa === 'USD' ? '5.00' : '177'}
                           onChange={e => update(r.id, 'precio', e.target.value)}
                           className={INPUT + ' flex-1 min-w-0'} />
                         <button
@@ -435,7 +435,7 @@ export default function Cotizador() {
                     onChange={e => update(r.id, 'paquetes', e.target.value)}
                     className={INPUT} />
                   <div className="flex gap-1">
-                    <input type="number" value={r.precio} placeholder={r.divisa === 'USD' ? '5.00' : '177'}
+                    <input type="text" inputMode="decimal" value={r.precio} placeholder={r.divisa === 'USD' ? '5.00' : '177'}
                       onChange={e => update(r.id, 'precio', e.target.value)}
                       className={INPUT + ' flex-1 min-w-0'} />
                     <button
